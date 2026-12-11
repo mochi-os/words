@@ -4,15 +4,15 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 {
-	"version": "1.108",
+	"version": "1.110",
 	"label": "app.name",
 	"classes": ["game"],
 	"paths": ["words"],
 	"services": ["words"],
 
 	"architecture": {"engine": "starlark", "version": 4},
-	"execute": ["lib/assets.star", "words.star"],
-	"require": {"version": {"minimum": "2.0.18"}},
+	"execute": ["lib/assets.star", "lib/games.star", "words.star"],
+	"require": {"version": {"minimum": "2.0.26"}},
 
 	"database": {
 		"schema": 6,
