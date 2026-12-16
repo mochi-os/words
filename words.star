@@ -160,6 +160,15 @@ def words_ensure_commit_hook():
 # Database
 
 def database_upgrade(version):
+	if version == 7:
+		# The writer's signature on the state the row holds, relayed with it to
+		# a third player (lib/games.star, game_signed).
+		found = False
+		for column in mochi.db.table("games"):
+			if column["name"] == "signature":
+				found = True
+		if not found:
+			mochi.db.execute("alter table games add column signature text not null default ''")
 	if version == 6:
 		# The word lists are read from the packaged files now. Each account held
 		# its own copy of the same 451,897 immutable rows - 22 MB per database.
@@ -234,6 +243,7 @@ def database_create():
 		revision integer not null default 0,
 		writer text not null default '',
 		event text not null default '',
+		signature text not null default '',
 		updated integer not null,
 		created integer not null
 	)""")
@@ -416,6 +426,8 @@ GAME = {
 	"name": player_name,
 	"hook": words_ensure_commit_hook,
 	"outsider": "errors.not_a_player",
+	# A game of three or four relays one player's state to another.
+	"signed": True,
 }
 
 # Actions
