@@ -128,3 +128,25 @@ describe('other statuses', () => {
     expect(useStatus(game({ status: 'finished' }), 'id1')).toBe('Bob wins')
   })
 })
+
+describe('players', () => {
+  it.each([2, 3, 4])(
+    'lists all %i seats and marks the one to move',
+    (seats) => {
+      const { players } = useWordsHeaderModel(
+        game({ player_count: seats, status: 'active', current_turn: 2 }),
+        'id1'
+      )!
+      expect(players.map((p) => p.identity)).toEqual(
+        ['id1', 'id2', 'id3', 'id4'].slice(0, seats)
+      )
+      expect(players.map((p) => p.score)).toEqual(
+        [10, 20, 5, 1].slice(0, seats)
+      )
+      expect(
+        players.filter((p) => p.isCurrentTurn).map((p) => p.identity)
+      ).toEqual(['id2'])
+      expect(players[0]).toMatchObject({ label: 'You', name: 'Alice' })
+    }
+  )
+})
