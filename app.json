@@ -4,7 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 {
-	"version": "1.113",
+	"version": "1.114",
 	"label": "app.name",
 	"classes": ["game"],
 	"paths": ["words"],
@@ -15,7 +15,7 @@
 	"require": {"version": {"minimum": "2.0.26"}},
 
 	"database": {
-		"schema": 7,
+		"schema": 8,
 		"file": "words.db",
 		"create": {"function": "database_create"},
 		"upgrade": {"function": "database_upgrade"},
@@ -32,6 +32,7 @@
 		"-/create": {"function": "action_create"},
 		"-/list": {"function": "action_list", "read": true},
 		"-/new": {"function": "action_new", "read": true},
+		"-/results": {"function": "action_results", "read": true},
 		"-/validate": {"function": "action_validate_word", "read": true},
 
 		":game": {"file": "web/dist/index.html"},

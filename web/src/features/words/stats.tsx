@@ -49,10 +49,10 @@ export function WordsStats() {
       error={gamesQuery.error}
       onRetry={gamesQuery.refetch}
       labels={{
-        played: t`Played`,
-        won: t`Won`,
-        lost: t`Lost`,
-        drawn: t`Drawn`,
+        played: t({ message: 'Played', context: 'game' }),
+        won: t({ message: 'Won', context: 'game' }),
+        lost: t({ message: 'Lost', context: 'game' }),
+        drawn: t({ message: 'Drawn', context: 'game' }),
         opponent: t`Opponent`,
         date: t`Date`,
         result: t`Result`,

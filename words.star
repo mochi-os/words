@@ -160,6 +160,15 @@ def words_ensure_commit_hook():
 # Database
 
 def database_upgrade(version):
+	if version == 8:
+		# What a deleted game leaves behind (lib/games.star, game_delete).
+		mochi.db.execute("""create table if not exists results (
+			game text not null primary key,
+			players text not null,
+			status text not null,
+			winner text not null default '',
+			ended integer not null
+		)""")
 	if version == 7:
 		# The writer's signature on the state the row holds, relayed with it to
 		# a third player (lib/games.star, game_signed).
@@ -264,6 +273,16 @@ def database_create():
 		created integer not null
 	)""")
 	mochi.db.execute("create index if not exists messages_game_created on messages( game, created )")
+
+	# What a deleted game leaves behind (lib/games.star, game_delete): its id,
+	# its players as JSON, and how, for whom and when it ended.
+	mochi.db.execute("""create table if not exists results (
+		game text not null primary key,
+		players text not null,
+		status text not null,
+		winner text not null default '',
+		ended integer not null
+	)""")
 
 def action_user_asset(a):
 	return game_asset(GAME, a)
@@ -559,6 +578,9 @@ def action_list(a):
 	return {
 		"data": games
 	}
+
+def action_results(a):
+	return game_results(GAME, a)
 
 def action_view(a):
 	game = load_game(a)
