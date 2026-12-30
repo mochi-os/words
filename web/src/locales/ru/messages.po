@@ -169,10 +169,6 @@ msgstr "Ход {name}"
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} предложил ничью"
 
-#: src/features/words/lib/header-model.ts
-msgid "{playerCount, plural, one {Playing with # player} other {Playing with # players}}"
-msgstr "{playerCount, plural, one {Игра с # игроком} few {Игра с # игроками} many {Игра с # игроками} other {Игра с # игроками}}"
-
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
@@ -411,10 +407,12 @@ msgid "At sea"
 msgstr "В море"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "Прикрепить файлы к комментарию"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "Прикрепить файлы к ответу"
 
@@ -885,6 +883,7 @@ msgid "Data conflict"
 msgstr "Конфликт данных"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/words/stats.tsx
 msgid "Date"
 msgstr "Дата"
 
@@ -1053,6 +1052,10 @@ msgstr "Скачать"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "Не удалось скачать"
+
+#: src/features/words/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1601,6 +1604,10 @@ msgstr "Выход выполнен успешно"
 msgid "Logging out…"
 msgstr "Выход…"
 
+#: src/features/words/stats.tsx
+msgid "Lost"
+msgstr ""
+
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
 msgstr "Управлять категориями"
@@ -1775,6 +1782,10 @@ msgstr "Нет изменений для отображения"
 msgid "No comments yet"
 msgstr "Комментариев пока нет"
 
+#: src/features/words/stats.tsx
+msgid "No completed games"
+msgstr ""
+
 #: src/features/words/components/new-game.tsx
 msgid "No friends found"
 msgstr "Друзья не найдены"
@@ -1948,6 +1959,10 @@ msgstr "Открыть действия просмотра"
 msgid "Open view controls"
 msgstr "Открыть элементы управления просмотром"
 
+#: src/features/words/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: src/features/words/lib/header-model.ts
 msgid "Opponent resigned — you win!"
 msgstr "Соперник сдался — вы победили!"
@@ -2019,6 +2034,10 @@ msgstr "Розовый"
 #: src/features/words/index.tsx
 msgid "Placement out of bounds"
 msgstr "Размещение за пределами доски"
+
+#: src/features/words/stats.tsx
+msgid "Played"
+msgstr ""
 
 #: src/features/words/lib/header-model.ts
 msgid "Player {playerNumber}"
@@ -2270,6 +2289,10 @@ msgstr "Сдаться в игре?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "Изменить размер боковой панели"
+
+#: src/features/words/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2540,6 +2563,12 @@ msgstr "Стартовая клетка, удвоенная стоимость �
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "Start the discussion by adding the first comment."
 msgstr "Начните обсуждение, добавив первый комментарий."
+
+#: src/components/layout/words-layout.tsx
+#: src/features/words/stats.tsx
+#: src/features/words/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2944,6 +2973,10 @@ msgstr "Среда"
 msgctxt "colour"
 msgid "White"
 msgstr "Белый"
+
+#: src/features/words/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: src/features/words/index.tsx
 #: src/features/words/index.tsx

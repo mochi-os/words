@@ -169,10 +169,6 @@ msgstr "የ{name} እንቅስቃሴ"
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} አቻ አቅርቧል"
 
-#: src/features/words/lib/header-model.ts
-msgid "{playerCount, plural, one {Playing with # player} other {Playing with # players}}"
-msgstr "{playerCount, plural, one {ከ# ተጫዋች ጋር በመጫወት} other {ከ# ተጫዋቾች ጋር በመጫወት}}"
-
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
@@ -411,10 +407,12 @@ msgid "At sea"
 msgstr "በባሕር ላይ"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "የአስተያየት ፋይሎችን አያይዝ"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "የምላሽ ፋይሎችን አያይዝ"
 
@@ -885,6 +883,7 @@ msgid "Data conflict"
 msgstr "የውሂብ ግጭት"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/words/stats.tsx
 msgid "Date"
 msgstr "ቀን"
 
@@ -1053,6 +1052,10 @@ msgstr "አውርድ"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "ማውረድ አልተሳካም"
+
+#: src/features/words/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1601,6 +1604,10 @@ msgstr "በተሳካ ሁኔታ ወጥቷል"
 msgid "Logging out…"
 msgstr "በመውጣት ላይ…"
 
+#: src/features/words/stats.tsx
+msgid "Lost"
+msgstr ""
+
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
 msgstr "ምድቦችን ያስተዳድሩ"
@@ -1775,6 +1782,10 @@ msgstr "ለማሳየት ምንም ለውጦች የሉም"
 msgid "No comments yet"
 msgstr "እስካሁን አስተያየቶች የሉም"
 
+#: src/features/words/stats.tsx
+msgid "No completed games"
+msgstr ""
+
 #: src/features/words/components/new-game.tsx
 msgid "No friends found"
 msgstr "ምንም ጓደኞች አልተገኙም"
@@ -1948,6 +1959,10 @@ msgstr "የእይታ ድርጊቶችን ክፈት"
 msgid "Open view controls"
 msgstr "የእይታ መቆጣጠሪያዎችን ክፈት"
 
+#: src/features/words/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: src/features/words/lib/header-model.ts
 msgid "Opponent resigned — you win!"
 msgstr "ተቀናቃኝ ለቋል — አሸንፈዋል!"
@@ -2019,6 +2034,10 @@ msgstr "ሮዝ"
 #: src/features/words/index.tsx
 msgid "Placement out of bounds"
 msgstr "አቀማመጡ ከሰሌዳው ውጭ ነው"
+
+#: src/features/words/stats.tsx
+msgid "Played"
+msgstr ""
 
 #: src/features/words/lib/header-model.ts
 msgid "Player {playerNumber}"
@@ -2270,6 +2289,10 @@ msgstr "ጨዋታ ይለቀቅ?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "የጎን አሞሌን መጠን ቀይር"
+
+#: src/features/words/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2540,6 +2563,12 @@ msgstr "መነሻ ካሬ፣ ሁለት እጥፍ የቃል ነጥብ"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "Start the discussion by adding the first comment."
 msgstr "የመጀመሪያውን አስተያየት በማከል ውይይቱን ይጀምሩ።"
+
+#: src/components/layout/words-layout.tsx
+#: src/features/words/stats.tsx
+#: src/features/words/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2944,6 +2973,10 @@ msgstr "ረቡዕ"
 msgctxt "colour"
 msgid "White"
 msgstr "ነጭ"
+
+#: src/features/words/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: src/features/words/index.tsx
 #: src/features/words/index.tsx

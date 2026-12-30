@@ -169,10 +169,6 @@ msgstr "{name} жүрүшү"
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} теңме-тең сунуш кылды"
 
-#: src/features/words/lib/header-model.ts
-msgid "{playerCount, plural, one {Playing with # player} other {Playing with # players}}"
-msgstr "{playerCount, plural, one {# оюнчу менен оюн} other {# оюнчу менен оюн}}"
-
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
@@ -411,10 +407,12 @@ msgid "At sea"
 msgstr "Деңизде"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "Комментарий файлдарын тиркөө"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "Жооп файлдарын тиркөө"
 
@@ -885,6 +883,7 @@ msgid "Data conflict"
 msgstr "Дайындар карама-каршылыгы"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/words/stats.tsx
 msgid "Date"
 msgstr "Күн"
 
@@ -1053,6 +1052,10 @@ msgstr "Жүктөп алуу"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "Жүктөп алуу ишке ашкан жок"
+
+#: src/features/words/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1601,6 +1604,10 @@ msgstr "Ийгиликтүү чыгылды"
 msgid "Logging out…"
 msgstr "Чыгууда…"
 
+#: src/features/words/stats.tsx
+msgid "Lost"
+msgstr ""
+
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
 msgstr "Категорияларды башкаруу"
@@ -1775,6 +1782,10 @@ msgstr "Көрсөтүлө турган өзгөрүүлөр жок"
 msgid "No comments yet"
 msgstr "Комментарийлер азырынча жок"
 
+#: src/features/words/stats.tsx
+msgid "No completed games"
+msgstr ""
+
 #: src/features/words/components/new-game.tsx
 msgid "No friends found"
 msgstr "Достор табылган жок"
@@ -1948,6 +1959,10 @@ msgstr "Көрүү аракеттерин ачуу"
 msgid "Open view controls"
 msgstr "Көрүү башкаруусун ачуу"
 
+#: src/features/words/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: src/features/words/lib/header-model.ts
 msgid "Opponent resigned — you win!"
 msgstr "Каршылаш баш тартты — сиз жеңдиңиз!"
@@ -2019,6 +2034,10 @@ msgstr "Кызгылт"
 #: src/features/words/index.tsx
 msgid "Placement out of bounds"
 msgstr "Жайгаштыруу тактайдан тышкары"
+
+#: src/features/words/stats.tsx
+msgid "Played"
+msgstr ""
 
 #: src/features/words/lib/header-model.ts
 msgid "Player {playerNumber}"
@@ -2270,6 +2289,10 @@ msgstr "Оюндан баш тартасызбы?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "Каптал панелдин өлчөмүн өзгөртүү"
+
+#: src/features/words/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2540,6 +2563,12 @@ msgstr "Баштапкы чарчы, сөздүн эки эселенген уп
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "Start the discussion by adding the first comment."
 msgstr "Биринчи комментарий жазып, талкууну баштаңыз."
+
+#: src/components/layout/words-layout.tsx
+#: src/features/words/stats.tsx
+#: src/features/words/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2944,6 +2973,10 @@ msgstr "Шаршемби"
 msgctxt "colour"
 msgid "White"
 msgstr "Ак"
+
+#: src/features/words/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: src/features/words/index.tsx
 #: src/features/words/index.tsx

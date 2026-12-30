@@ -169,10 +169,6 @@ msgstr "{name} ರ ಚಲನೆ"
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ಡ್ರಾ ನೀಡಿದರು"
 
-#: src/features/words/lib/header-model.ts
-msgid "{playerCount, plural, one {Playing with # player} other {Playing with # players}}"
-msgstr "{playerCount, plural, one {# ಆಟಗಾರನೊಂದಿಗೆ ಆಟ} other {# ಆಟಗಾರರೊಂದಿಗೆ ಆಟ}}"
-
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
@@ -411,10 +407,12 @@ msgid "At sea"
 msgstr "ಸಮುದ್ರದಲ್ಲಿ"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "ಕಾಮೆಂಟ್ ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಿ"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "ಪ್ರತ್ಯುತ್ತರ ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಿ"
 
@@ -885,6 +883,7 @@ msgid "Data conflict"
 msgstr "ಡೇಟಾ ಸಂಘರ್ಷ"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/words/stats.tsx
 msgid "Date"
 msgstr "ದಿನಾಂಕ"
 
@@ -1053,6 +1052,10 @@ msgstr "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ"
+
+#: src/features/words/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1601,6 +1604,10 @@ msgstr "ಯಶಸ್ವಿಯಾಗಿ ಲಾಗ್ ಔಟ್ ಆಗಿದೆ"
 msgid "Logging out…"
 msgstr "ಲಾಗ್ ಔಟ್ ಆಗುತ್ತಿದೆ…"
 
+#: src/features/words/stats.tsx
+msgid "Lost"
+msgstr ""
+
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
 msgstr "ವರ್ಗಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
@@ -1775,6 +1782,10 @@ msgstr "ಪ್ರದರ್ಶಿಸಲು ಯಾವುದೇ ಬದಲಾವಣ�
 msgid "No comments yet"
 msgstr "ಇನ್ನೂ ಯಾವುದೇ ಕಾಮೆಂಟ್‌ಗಳಿಲ್ಲ"
 
+#: src/features/words/stats.tsx
+msgid "No completed games"
+msgstr ""
+
 #: src/features/words/components/new-game.tsx
 msgid "No friends found"
 msgstr "ಯಾವುದೇ ಸ್ನೇಹಿತರು ಸಿಗಲಿಲ್ಲ"
@@ -1948,6 +1959,10 @@ msgstr "ವೀಕ್ಷಣೆ ಆಕ್ಷನ್‌ಗಳನ್ನು ತೆರ�
 msgid "Open view controls"
 msgstr "ವೀಕ್ಷಣೆ ನಿಯಂತ್ರಣಗಳನ್ನು ತೆರೆಯಿರಿ"
 
+#: src/features/words/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: src/features/words/lib/header-model.ts
 msgid "Opponent resigned — you win!"
 msgstr "ಎದುರಾಳಿ ರಾಜೀನಾಮೆ ನೀಡಿದ್ದಾರೆ — ನೀವು ಗೆದ್ದಿದ್ದೀರಿ!"
@@ -2019,6 +2034,10 @@ msgstr "ಗುಲಾಬಿ"
 #: src/features/words/index.tsx
 msgid "Placement out of bounds"
 msgstr "ಇರಿಸುವಿಕೆ ಫಲಕದ ಹೊರಗಿದೆ"
+
+#: src/features/words/stats.tsx
+msgid "Played"
+msgstr ""
 
 #: src/features/words/lib/header-model.ts
 msgid "Player {playerNumber}"
@@ -2270,6 +2289,10 @@ msgstr "ಆಟಕ್ಕೆ ರಾಜೀನಾಮೆ ನೀಡಬೇಕೆ?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "ಸೈಡ್‌ಬಾರ್ ಗಾತ್ರ ಬದಲಾಯಿಸಿ"
+
+#: src/features/words/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2540,6 +2563,12 @@ msgstr "ಆರಂಭಿಕ ಚೌಕ, ಪದದ ಎರಡು ಪಟ್ಟು ಅ
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "Start the discussion by adding the first comment."
 msgstr "ಮೊದಲ ಕಾಮೆಂಟ್ ಸೇರಿಸುವ ಮೂಲಕ ಚರ್ಚೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ."
+
+#: src/components/layout/words-layout.tsx
+#: src/features/words/stats.tsx
+#: src/features/words/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2944,6 +2973,10 @@ msgstr "ಬುಧವಾರ"
 msgctxt "colour"
 msgid "White"
 msgstr "ಬಿಳಿ"
+
+#: src/features/words/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: src/features/words/index.tsx
 #: src/features/words/index.tsx

@@ -169,10 +169,6 @@ msgstr "Zug von {name}"
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} hat ein Remis angeboten"
 
-#: src/features/words/lib/header-model.ts
-msgid "{playerCount, plural, one {Playing with # player} other {Playing with # players}}"
-msgstr "{playerCount, plural, one {Spiel mit # Spieler} other {Spiel mit # Spielern}}"
-
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
@@ -411,10 +407,12 @@ msgid "At sea"
 msgstr "Auf See"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "Kommentardateien anhängen"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "Antwortdateien anhängen"
 
@@ -885,6 +883,7 @@ msgid "Data conflict"
 msgstr "Datenkonflikt"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/words/stats.tsx
 msgid "Date"
 msgstr "Datum"
 
@@ -1053,6 +1052,10 @@ msgstr "Herunterladen"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "Download fehlgeschlagen"
+
+#: src/features/words/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1601,6 +1604,10 @@ msgstr "Erfolgreich abgemeldet"
 msgid "Logging out…"
 msgstr "Abmelden …"
 
+#: src/features/words/stats.tsx
+msgid "Lost"
+msgstr ""
+
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
 msgstr "Kategorien verwalten"
@@ -1775,6 +1782,10 @@ msgstr "Keine Änderungen zum Anzeigen"
 msgid "No comments yet"
 msgstr "Noch keine Kommentare"
 
+#: src/features/words/stats.tsx
+msgid "No completed games"
+msgstr ""
+
 #: src/features/words/components/new-game.tsx
 msgid "No friends found"
 msgstr "Keine Freunde gefunden"
@@ -1948,6 +1959,10 @@ msgstr "Ansichtsaktionen öffnen"
 msgid "Open view controls"
 msgstr "Ansichtssteuerung öffnen"
 
+#: src/features/words/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: src/features/words/lib/header-model.ts
 msgid "Opponent resigned — you win!"
 msgstr "Gegner hat aufgegeben — Sie gewinnen!"
@@ -2019,6 +2034,10 @@ msgstr "Rosa"
 #: src/features/words/index.tsx
 msgid "Placement out of bounds"
 msgstr "Platzierung außerhalb des Spielfelds"
+
+#: src/features/words/stats.tsx
+msgid "Played"
+msgstr ""
 
 #: src/features/words/lib/header-model.ts
 msgid "Player {playerNumber}"
@@ -2270,6 +2289,10 @@ msgstr "Spiel aufgeben?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "Größe der Seitenleiste ändern"
+
+#: src/features/words/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2540,6 +2563,12 @@ msgstr "Startfeld, doppelter Wortwert"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "Start the discussion by adding the first comment."
 msgstr "Beginnen Sie die Diskussion mit dem ersten Kommentar."
+
+#: src/components/layout/words-layout.tsx
+#: src/features/words/stats.tsx
+#: src/features/words/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2944,6 +2973,10 @@ msgstr "Mittwoch"
 msgctxt "colour"
 msgid "White"
 msgstr "Weiß"
+
+#: src/features/words/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: src/features/words/index.tsx
 #: src/features/words/index.tsx

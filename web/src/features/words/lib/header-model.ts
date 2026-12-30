@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { plural } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 import type { Game } from '@/api/games'
 
-interface WordsHeaderPlayer {
+export interface WordsHeaderPlayer {
   playerNumber: number
+  /** For the avatar, and the name its initials come from. */
+  identity: string | undefined
+  name: string
   label: string
   score: number
   isCurrentTurn: boolean
@@ -15,9 +17,7 @@ interface WordsHeaderPlayer {
 }
 
 interface WordsHeaderModel {
-  title: string
   status: string
-  meta: string | null
   players: WordsHeaderPlayer[]
   tilesLeftLabel: string
   tilesLeft: number
@@ -120,21 +120,6 @@ export function useWordsHeaderModel(
   const getPlayerName = (playerNumber: number): string =>
     getPlayerNameRaw(game, playerNumber) ?? t`Player ${playerNumber}`
 
-  const getOppositionNames = (): string[] => {
-    const names: string[] = []
-    for (
-      let playerNumber = 1;
-      playerNumber <= game.player_count;
-      playerNumber += 1
-    ) {
-      if (isCurrentUserPlayer(game, playerNumber, myIdentity)) {
-        continue
-      }
-      names.push(getPlayerName(playerNumber))
-    }
-    return names
-  }
-
   const getStatus = (): string => {
     if (game.status === 'active') {
       if (game.current_turn === game.my_player_number) {
@@ -187,6 +172,8 @@ export function useWordsHeaderModel(
 
     players.push({
       playerNumber,
+      identity: getPlayerIdentity(game, playerNumber),
+      name: getPlayerName(playerNumber),
       label: isMe ? t`You` : getPlayerName(playerNumber),
       score,
       isCurrentTurn:
@@ -196,19 +183,9 @@ export function useWordsHeaderModel(
   }
 
   // Tiles left is a label and a value, not a sentence: "1 tiles left" has no
-  // wording that is right in every locale's plural forms. The player line is
-  // prose and takes plural().
-  const playerCount = game.player_count
+  // wording that is right in every locale's plural forms.
   return {
-    title: getOppositionNames().join(', '),
     status: getStatus(),
-    meta:
-      game.player_count > 2
-        ? plural(playerCount, {
-            one: 'Playing with # player',
-            other: 'Playing with # players',
-          })
-        : null,
     players,
     tilesLeftLabel: t`Tiles left`,
     tilesLeft: game.bag_count,

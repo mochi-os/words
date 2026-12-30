@@ -169,10 +169,6 @@ msgstr "Ìṣíkiri ti {name}"
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} fún ní ìdábọ̀"
 
-#: src/features/words/lib/header-model.ts
-msgid "{playerCount, plural, one {Playing with # player} other {Playing with # players}}"
-msgstr "{playerCount, plural, one {Nṣiṣẹ́ pẹ̀lú oníṣeré #} other {Nṣiṣẹ́ pẹ̀lú oníṣeré #}}"
-
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "{sentLabel} of {totalLabel}"
@@ -411,10 +407,12 @@ msgid "At sea"
 msgstr "Lórí òkun"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach comment files"
 msgstr "So àwọn fáìlì àlàyé pọ̀"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Attach reply files"
 msgstr "So àwọn fáìlì ìdáhùn pọ̀"
 
@@ -885,6 +883,7 @@ msgid "Data conflict"
 msgstr "Ìtakora dátà"
 
 #: ../../../lib/web/src/hooks/use-field-type-labels.ts
+#: src/features/words/stats.tsx
 msgid "Date"
 msgstr "Ọjọ́"
 
@@ -1053,6 +1052,10 @@ msgstr "Gbà sílẹ̀"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "Ìgbàsílẹ̀ kùnà"
+
+#: src/features/words/stats.tsx
+msgid "Drawn"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicated by"
@@ -1601,6 +1604,10 @@ msgstr "Ti jáde ní àṣeyọrí"
 msgid "Logging out…"
 msgstr "Ń jáde…"
 
+#: src/features/words/stats.tsx
+msgid "Lost"
+msgstr ""
+
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Manage categories"
 msgstr "Ṣàkóso àwọn ẹ̀ka"
@@ -1775,6 +1782,10 @@ msgstr "Kò sí àyípadà láti fihàn"
 msgid "No comments yet"
 msgstr "Kò sí àlàyé síbẹ̀"
 
+#: src/features/words/stats.tsx
+msgid "No completed games"
+msgstr ""
+
 #: src/features/words/components/new-game.tsx
 msgid "No friends found"
 msgstr "A kò rí ọ̀rẹ́ kankan"
@@ -1948,6 +1959,10 @@ msgstr "Ṣí àwọn iṣẹ́ ìwò"
 msgid "Open view controls"
 msgstr "Ṣí àwọn ìṣàkóso ìwò"
 
+#: src/features/words/stats.tsx
+msgid "Opponent"
+msgstr ""
+
 #: src/features/words/lib/header-model.ts
 msgid "Opponent resigned — you win!"
 msgstr "Olórúkọ ti fi sílẹ̀ — o borí!"
@@ -2019,6 +2034,10 @@ msgstr "Pínkì"
 #: src/features/words/index.tsx
 msgid "Placement out of bounds"
 msgstr "Ìgbésí ti kọjá ààlà pátákó"
+
+#: src/features/words/stats.tsx
+msgid "Played"
+msgstr ""
 
 #: src/features/words/lib/header-model.ts
 msgid "Player {playerNumber}"
@@ -2270,6 +2289,10 @@ msgstr "Fi eré sílẹ̀?"
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
 msgstr "Yí ìwọ̀n ọ̀pá ẹ̀gbẹ́ padà"
+
+#: src/features/words/stats.tsx
+msgid "Result"
+msgstr ""
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 msgid "Retry"
@@ -2540,6 +2563,12 @@ msgstr "Onígun ìbẹ̀rẹ̀, àmì ọ̀rọ̀ ìlọ́po méjì"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "Start the discussion by adding the first comment."
 msgstr "Bẹ̀rẹ̀ ìjíròrò nípa fífi àsọyé àkọ́kọ́ kún."
+
+#: src/components/layout/words-layout.tsx
+#: src/features/words/stats.tsx
+#: src/features/words/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -2944,6 +2973,10 @@ msgstr "Ọjọ́rú"
 msgctxt "colour"
 msgid "White"
 msgstr "Funfun"
+
+#: src/features/words/stats.tsx
+msgid "Won"
+msgstr ""
 
 #: src/features/words/index.tsx
 #: src/features/words/index.tsx

@@ -44,6 +44,7 @@ export function WordsLayout() {
         active: t`Active games`,
         completed: t`Completed`,
         newGame: t`New game`,
+        stats: t`Statistics`,
       }}
       newGameDialog={<NewGame />}
     >

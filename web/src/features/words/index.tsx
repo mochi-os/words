@@ -11,8 +11,7 @@ import {
   usePageTitle,
   Main,
   GeneralError,
-  GameHeader,
-  GameHeaderStat,
+  GameStatusPanel,
   Button,
   ConfirmDialog,
   IconButton,
@@ -35,7 +34,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  cn,
   tryPath,
 } from '@mochi/web'
 import {
@@ -70,6 +68,7 @@ import {
 import { ChatMessageList } from './components/chat-message-list'
 import { GameEmptyState } from './components/game-empty-state'
 import { MoveComposer } from './components/move-composer'
+import { PlayerScores } from './components/player-scores'
 import { TileRack } from './components/tile-rack'
 import { WordsBoard } from './components/words-board'
 import { useWordsHeaderModel } from './lib/header-model'
@@ -690,28 +689,17 @@ export function WordsGameView() {
 
   const headerModel = useWordsHeaderModel(game, myIdentity)
 
-  // The avatar comes through this app's own game-bound player-asset route (as
-  // on Android), never a cross-app fetch from the people app. Two-player games
-  // only: larger games list several opponents.
-  const opponent = useMemo(() => {
-    if (!game || !selectedGameId || game.player_count !== 2) return null
-    const number = game.my_player_number === 1 ? 2 : 1
-    const id = game[`player${number}` as keyof typeof game] as
-      string | undefined
-    if (!id) return null
-    // The player's id comes from their server, so it goes in through path,
-    // and an address it would take out of its segment is left out.
-    const asset = (slot: 'avatar' | 'style') =>
-      tryPath(
-        () => getAppPath() + endpoints.game.asset(selectedGameId, id, slot)
-      )
-    return {
-      name: game[`player${number}_name` as keyof typeof game] as
-        string | undefined,
-      avatarUrl: asset('avatar'),
-      styleUrl: asset('style'),
-    }
-  }, [game, selectedGameId])
+  // The avatars come through this app's own game-bound player-asset route (as
+  // on Android), never a cross-app fetch from the people app. A player's id
+  // comes from their server, so it goes in through path, and an address it
+  // would take out of its segment is left out.
+  const playerAssetUrl = (player: string, slot: 'avatar' | 'style') =>
+    selectedGameId
+      ? (tryPath(
+          () =>
+            getAppPath() + endpoints.game.asset(selectedGameId, player, slot)
+        ) ?? null)
+      : null
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault()
@@ -798,6 +786,101 @@ export function WordsGameView() {
     )
   }
 
+  const statusPanel = {
+    status: headerModel?.status,
+    meta: headerModel ? (
+      <>
+        {headerModel.tilesLeftLabel}
+        <span className='text-foreground font-medium tabular-nums'>
+          {headerModel.tilesLeft}
+        </span>
+      </>
+    ) : undefined,
+    menu: game ? (
+      <div className='flex items-center'>
+        <IconButton
+          variant='ghost'
+          className='lg:hidden'
+          onClick={() => setShowMobileChat(true)}
+          label={t`Open chat panel`}
+        >
+          <MessageCircle className='size-4' />
+        </IconButton>
+        {game.status === 'active' ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <IconButton variant='ghost' label={t`Open game actions`}>
+                <MoreHorizontal className='size-4' />
+              </IconButton>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end' className='w-48'>
+              {isMyTurn && !exchangeMode && (
+                <DropdownMenuItem onSelect={handleShuffle}>
+                  <Shuffle className='size-4' />
+                  <Trans>Shuffle rack</Trans>
+                </DropdownMenuItem>
+              )}
+              {isMyTurn && pendingPlacements.length === 0 && (
+                <DropdownMenuItem
+                  onSelect={
+                    passEndsGame(game)
+                      ? () => setEndGameFor(selectedGameId ?? null)
+                      : handlePass
+                  }
+                  disabled={passMutation.isPending}
+                >
+                  <SkipForward className='size-4' />
+                  <Trans>Pass</Trans>
+                </DropdownMenuItem>
+              )}
+              {isMyTurn && (canExchange || exchangeMode) && (
+                <DropdownMenuItem
+                  onSelect={() => {
+                    handleRecall()
+                    setExchangeMode(!exchangeMode)
+                    setExchangeSelected(new Set())
+                  }}
+                >
+                  <ArrowLeftRight className='size-4' />
+                  {exchangeMode ? t`Cancel exchange` : t`Exchange tiles`}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onSelect={() => setShowResignDialog(true)}>
+                <Flag className='size-4' />
+                <Trans>Resign</Trans>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null}
+      </div>
+    ) : undefined,
+    actions:
+      game && game.status !== 'active' ? (
+        <>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={handleRematch}
+            disabled={rematchMutation.isPending}
+          >
+            <RotateCcw className='size-4' />
+            <Trans>Rematch</Trans>
+          </Button>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={() => setShowDeleteDialog(true)}
+          >
+            <Trash2 className='size-4' />
+            <Trans>Delete game</Trans>
+          </Button>
+        </>
+      ) : undefined,
+    controls: headerModel ? (
+      <PlayerScores players={headerModel.players} assetUrl={playerAssetUrl} />
+    ) : undefined,
+  }
+
   return (
     <>
       <div className='flex h-full flex-col overflow-hidden'>
@@ -815,132 +898,12 @@ export function WordsGameView() {
               />
             ) : game ? (
               <>
-                <div className='shrink-0'>
-                  {headerModel ? (
-                    <GameHeader
-                      variant='strip'
-                      myTurn={game.status === 'active' ? isMyTurn : undefined}
-                      title={headerModel.title}
-                      status={headerModel.status}
-                      meta={headerModel.meta}
-                      opponentName={opponent?.name}
-                      opponentAvatarUrl={opponent?.avatarUrl}
-                      opponentStyleUrl={opponent?.styleUrl}
-                      stats={
-                        <>
-                          {headerModel.players.map((player) => (
-                            <GameHeaderStat
-                              key={player.playerNumber}
-                              label={player.label}
-                              value={player.score}
-                              className={cn(
-                                player.isCurrentTurn &&
-                                  'bg-primary/15 text-foreground'
-                              )}
-                              labelClassName={cn(
-                                player.isMe &&
-                                  'font-semibold underline underline-offset-2'
-                              )}
-                            />
-                          ))}
-                          <GameHeaderStat
-                            label={headerModel.tilesLeftLabel}
-                            value={headerModel.tilesLeft}
-                            labelClassName='max-w-none truncate-none text-muted-foreground'
-                          />
-                        </>
-                      }
-                      actions={
-                        <>
-                          <IconButton
-                            variant='ghost'
-                            className='lg:hidden'
-                            onClick={() => setShowMobileChat(true)}
-                            label={t`Open chat panel`}
-                          >
-                            <MessageCircle className='size-4' />
-                          </IconButton>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <IconButton
-                                variant='ghost'
-                                label={t`Open game actions`}
-                              >
-                                <MoreHorizontal className='size-4' />
-                              </IconButton>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align='end' className='w-48'>
-                              {game.status === 'active' ? (
-                                <>
-                                  {isMyTurn && !exchangeMode && (
-                                    <DropdownMenuItem onClick={handleShuffle}>
-                                      <Shuffle className='me-2 size-4' />{' '}
-                                      <Trans>Shuffle rack</Trans>
-                                    </DropdownMenuItem>
-                                  )}
-                                  {isMyTurn &&
-                                    pendingPlacements.length === 0 && (
-                                      <DropdownMenuItem
-                                        onClick={
-                                          passEndsGame(game)
-                                            ? () =>
-                                                setEndGameFor(
-                                                  selectedGameId ?? null
-                                                )
-                                            : handlePass
-                                        }
-                                        disabled={passMutation.isPending}
-                                      >
-                                        <SkipForward className='me-2 size-4' />{' '}
-                                        <Trans>Pass</Trans>
-                                      </DropdownMenuItem>
-                                    )}
-                                  {isMyTurn &&
-                                    (canExchange || exchangeMode) && (
-                                      <DropdownMenuItem
-                                        onClick={() => {
-                                          handleRecall()
-                                          setExchangeMode(!exchangeMode)
-                                          setExchangeSelected(new Set())
-                                        }}
-                                      >
-                                        <ArrowLeftRight className='me-2 size-4' />
-                                        {exchangeMode
-                                          ? t`Cancel exchange`
-                                          : t`Exchange tiles`}
-                                      </DropdownMenuItem>
-                                    )}
-                                  <DropdownMenuItem
-                                    onClick={() => setShowResignDialog(true)}
-                                  >
-                                    <Flag className='me-2 size-4' />{' '}
-                                    <Trans>Resign</Trans>
-                                  </DropdownMenuItem>
-                                </>
-                              ) : (
-                                <>
-                                  <DropdownMenuItem
-                                    onClick={handleRematch}
-                                    disabled={rematchMutation.isPending}
-                                  >
-                                    <RotateCcw className='me-2 size-4' />{' '}
-                                    <Trans>Rematch</Trans>
-                                  </DropdownMenuItem>
-                                  <DropdownMenuItem
-                                    onClick={() => setShowDeleteDialog(true)}
-                                  >
-                                    <Trash2 className='me-2 size-4' />{' '}
-                                    <Trans>Delete game</Trans>
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </>
-                      }
-                    />
-                  ) : null}
-                </div>
+                {/* Narrow views have no side column, and the rack belongs under
+                    the board, so the same panel sits above it. */}
+                <GameStatusPanel
+                  className='shrink-0 px-0 pt-2 pb-0 lg:hidden'
+                  {...statusPanel}
+                />
 
                 <div
                   className='mt-3 min-h-0 flex-1'
@@ -1059,6 +1022,9 @@ export function WordsGameView() {
           {/* Right: Chat sidebar */}
           <GameChatPanels
             sidebarClassName='hidden lg:flex w-72 xl:w-80'
+            sidebarAside={
+              game ? <GameStatusPanel {...statusPanel} /> : undefined
+            }
             title={<Trans>Chat</Trans>}
             messageList={
               <ChatMessageList
