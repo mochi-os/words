@@ -27,6 +27,7 @@ export const gameKey = shared.gameKey
 export const {
   useGameDetailQuery,
   useGamesQuery,
+  useGameResultsQuery,
   useInfiniteMessagesQuery,
   useSendMessageMutation,
   useMoveMutation,
